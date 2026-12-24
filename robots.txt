@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index.old.html
+
+Sitemap: https://a11mut3d.github.io/MuteEcosystem/sitemap.xml
