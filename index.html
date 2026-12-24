@@ -1,920 +1,863 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Mute Ecosystem | Авангард кибербезопасности</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0b0e17;
-            --bg-secondary: #111520;
-            --card-bg: #131826;
-            --border-color: #2a2f3f;
-            --accent-1: #ff7b2c;
-            --accent-2: #ff3a5e;
-            --accent-glow: #ff7b2c;
-            --text-light: #f0f3fa;
-            --text-dim: #9aa4bf;
-            --shadow-sm: 0 8px 20px rgba(0,0,0,0.3);
-            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            --glow-sm: 0 0 10px rgba(255, 123, 44, 0.3);
-            --glow-md: 0 0 20px rgba(255, 123, 44, 0.4);
-            --glow-lg: 0 0 30px rgba(255, 123, 44, 0.5);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-light);
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 30%, rgba(255, 123, 44, 0.08) 0%, rgba(255, 58, 94, 0.05) 50%, transparent 80%);
-            z-index: 0;
-            pointer-events: none;
-            animation: slowShift 14s infinite alternate;
-        }
-
-        @keyframes slowShift {
-            0% { opacity: 0.4; transform: scale(1);}
-            100% { opacity: 0.9; transform: scale(1.2);}
-        }
-
-        .glow-orb {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,123,44,0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-            animation: floatOrb 20s infinite alternate;
-        }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-            100% { transform: translate(100px, 50px) scale(1.3); opacity: 0.6; }
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            position: relative;
-            z-index: 2;
-        }
-
-        section {
-            margin-bottom: 80px;
-        }
-
-        .hero {
-            padding: 160px 0 60px;
-            position: relative;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .ecosystem, .services, .contact-section, .features {
-            margin-bottom: 80px;
-        }
-
-        .social-block {
-            margin-bottom: 80px;
-        }
-
-        .features {
-            margin-bottom: 60px;
-        }
-
-        header {
-            position: fixed;
-            width: 100%;
-            background: rgba(11, 14, 23, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            transition: 0.3s;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            font-size: 1.45rem;
-            text-decoration: none;
-            color: var(--text-light);
-            transition: var(--transition);
-        }
-
-        .logo i {
-            color: var(--accent-1);
-            font-size: 1.8rem;
-            filter: drop-shadow(var(--glow-sm));
-            transition: var(--transition);
-        }
-
-        .logo:hover i {
-            filter: drop-shadow(var(--glow-md));
-            transform: scale(1.05);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            margin-left: auto;
-        }
-
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-            transition: 0.3s;
-            font-size: 0.9rem;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-1);
-            transition: width 0.3s ease;
-            box-shadow: var(--glow-sm);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-1);
-        }
-
-        .lang-toggle {
-            background: transparent;
-            border: 1px solid var(--accent-1);
-            color: var(--accent-1);
-            padding: 6px 14px;
-            border-radius: 60px;
-            font-family: monospace;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .lang-toggle:hover {
-            background: var(--accent-1);
-            color: #0b0e17;
-            box-shadow: var(--glow-sm);
-            transform: translateY(-2px);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--accent-1);
-            border-radius: 12px;
-            padding: 8px 12px;
-            color: var(--accent-1);
-            font-size: 1.4rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .mobile-menu-btn:hover {
-            background: rgba(255, 123, 44, 0.1);
-            box-shadow: var(--glow-sm);
-        }
-
-        .hero h1 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 3.4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 1.2rem;
-            animation: glowPulse 3s infinite;
-        }
-
-        @keyframes glowPulse {
-            0% { filter: drop-shadow(0 0 0px rgba(255,123,44,0));}
-            50% { filter: drop-shadow(0 0 12px rgba(255,123,44,0.5));}
-            100% { filter: drop-shadow(0 0 0px rgba(255,123,44,0));}
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-dim);
-            max-width: 720px;
-            margin: 0 auto 2rem;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-            border: none;
-            padding: 14px 38px;
-            color: #0b0e17;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-            border-radius: 60px;
-            transition: var(--transition);
-            text-decoration: none;
-            box-shadow: 0 4px 12px rgba(255, 123, 44, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .cta-button:hover::before {
-            left: 100%;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--glow-lg);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .section-title h2 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2rem;
-            display: inline-block;
-            border-bottom: 3px solid var(--accent-1);
-            padding-bottom: 10px;
-            letter-spacing: -0.5px;
-            box-shadow: 0 2px 0 rgba(255,123,44,0.2);
-        }
-
-        .section-title h2 i {
-            margin-right: 8px;
-            color: var(--accent-1);
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-dim);
-            max-width: 680px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-            align-items: stretch;
-        }
-
-        .ecosystem-card, .service-card, .contact-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            padding: 2rem 1.8rem;
-            transition: var(--transition);
-            backdrop-filter: blur(2px);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ecosystem-card::before, .service-card::before, .contact-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,123,44,0.05), transparent);
-            transition: left 0.6s;
-            pointer-events: none;
-        }
-
-        .ecosystem-card:hover::before, .service-card:hover::before, .contact-card:hover::before {
-            left: 100%;
-        }
-
-        .ecosystem-card:hover, .service-card:hover, .contact-card:hover {
-            border-color: var(--accent-1);
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-sm), var(--glow-sm);
-        }
-
-        .card-icon, .service-icon, .contact-icon {
-            font-size: 2.5rem;
-            color: var(--accent-1);
-            margin-bottom: 1.2rem;
-            transition: var(--transition);
-        }
-
-        .ecosystem-card:hover .card-icon {
-            transform: scale(1.1) rotate(3deg);
-            filter: drop-shadow(var(--glow-sm));
-        }
-
-        .badge-github {
-            display: inline-block;
-            background: #1e2436;
-            color: #b9c3e6;
-            font-size: 0.7rem;
-            padding: 4px 10px;
-            border-radius: 40px;
-            margin-left: 10px;
-            border: 1px solid #2e3548;
-        }
-
-        .card-link {
-            margin-top: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--accent-1);
-            text-decoration: none;
-            font-weight: 600;
-            font-family: monospace;
-            padding-top: 1rem;
-            transition: var(--transition);
-        }
-
-        .card-link:hover {
-            gap: 12px;
-            filter: drop-shadow(var(--glow-sm));
-        }
-
-        .service-button {
-            margin-top: auto;
-            text-align: center;
-            background: rgba(255, 123, 44, 0.08);
-            border: 1px solid var(--accent-1);
-            border-radius: 60px;
-            padding: 12px;
-            color: var(--accent-1);
-            font-weight: bold;
-            transition: var(--transition);
-            text-decoration: none;
-            display: block;
-        }
-
-        .service-button:hover {
-            background: var(--accent-1);
-            color: #0b0e17;
-            box-shadow: var(--glow-sm);
-            transform: translateY(-2px);
-        }
-
-        .commission-info {
-            background: #0d1120;
-            border-radius: 20px;
-            padding: 1rem;
-            text-align: center;
-            margin: 1rem 0;
-            border: 1px solid rgba(255,123,44,0.2);
-        }
-
-        .commission-amount {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--accent-1);
-            text-shadow: var(--glow-sm);
-            animation: softPulse 2s infinite;
-        }
-
-        @keyframes softPulse {
-            0%, 100% { text-shadow: 0 0 2px var(--accent-1); }
-            50% { text-shadow: 0 0 12px var(--accent-1); }
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.8rem;
-            margin: 2rem 0;
-        }
-
-        .feature-item {
-            background: rgba(19, 24, 38, 0.7);
-            border-left: 4px solid var(--accent-1);
-            padding: 1.3rem;
-            border-radius: 20px;
-            transition: var(--transition);
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-
-        .feature-icon-box {
-            flex-shrink: 0;
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(135deg, rgba(255, 123, 44, 0.15), rgba(255, 58, 94, 0.1));
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            color: var(--accent-1);
-            transition: var(--transition);
-            border: 1px solid rgba(255, 123, 44, 0.3);
-        }
-
-        .feature-item:hover .feature-icon-box {
-            transform: scale(1.08) rotate(5deg);
-            background: linear-gradient(135deg, rgba(255, 123, 44, 0.3), rgba(255, 58, 94, 0.2));
-            box-shadow: var(--glow-sm);
-            border-color: var(--accent-1);
-        }
-
-        .feature-content h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-light);
-        }
-
-        .feature-content p {
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .feature-item:hover {
-            background: #1a1f30;
-            transform: translateX(8px);
-            box-shadow: var(--glow-sm);
-        }
-
-        footer {
-            background: #080b12;
-            border-top: 1px solid var(--border-color);
-            padding: 3rem 0 2rem;
-            margin-top: 40px;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 2rem;
-        }
-
-        .social-links a {
-            color: var(--text-dim);
-            font-size: 1.4rem;
-            margin-right: 1rem;
-            transition: var(--transition);
-            display: inline-block;
-        }
-
-        .social-links a:hover {
-            color: var(--accent-1);
-            transform: translateY(-3px);
-            filter: drop-shadow(var(--glow-sm));
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            color: var(--text-dim);
-            font-size: 0.8rem;
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 900px) {
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100%;
-                background: #0a0e18;
-                flex-direction: column;
-                padding: 100px 2rem 2rem;
-                transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-                border-left: 2px solid var(--accent-1);
-                z-index: 1100;
-                gap: 1.8rem;
-                margin-left: 0;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mute Ecosystem — пентест, кибербезопасность и open-source инструменты</title>
+  <meta name="description" content="Mute Ecosystem: open-source инструменты для пентеста и кибербезопасности — FullMute, Telegrambot-MITM, malexgen, ManaTee. Пентест и автоматизация на Python.">
+  <meta name="keywords" content="пентест, тестирование на проникновение, кибербезопасность, аудит безопасности сайта, безопасность веб-приложений, security scanner, CVE, MITM, Telegram-боты, браузерные расширения, LLM security, prompt injection, автоматизация Python, open source, FullMute, Telegrambot-MITM, malexgen, ManaTee, Mute Ecosystem, a11mut3d">
+  <meta name="author" content="a11mut3d">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <!-- NOTE: при смене домена обнови canonical, og:url, og:image, twitter:image и JSON-LD ниже -->
+  <link rel="canonical" href="https://a11mut3d.github.io/MuteEcosystem/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mute Ecosystem">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Mute Ecosystem — Offensive Security R&amp;D">
+  <meta property="og:description" content="Ломаем системы. Защищаем бизнес. Открытые инструменты для пентеста, MITM, браузерной и LLM-безопасности.">
+  <meta property="og:url" content="https://a11mut3d.github.io/MuteEcosystem/">
+  <meta property="og:image" content="https://a11mut3d.github.io/MuteEcosystem/assets/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mute Ecosystem — ломаем системы, защищаем бизнес. Открытые инструменты для пентеста и кибербезопасности.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mute Ecosystem — Offensive Security R&amp;D">
+  <meta name="twitter:description" content="Ломаем системы. Защищаем бизнес. Открытые инструменты для пентеста, MITM, браузерной и LLM-безопасности.">
+  <meta name="twitter:image" content="https://a11mut3d.github.io/MuteEcosystem/assets/og.jpg">
+  <meta name="twitter:image:alt" content="Mute Ecosystem — ломаем системы, защищаем бизнес.">
+
+  <!-- Структурированные данные (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://a11mut3d.github.io/MuteEcosystem/#website",
+        "url": "https://a11mut3d.github.io/MuteEcosystem/",
+        "name": "Mute Ecosystem",
+        "alternateName": "MUTE::SEC",
+        "description": "Независимая R&D-лаборатория offensive security: открытые инструменты для пентеста, реверса и автоматизации, пентест на заказ и автоматизация на Python.",
+        "inLanguage": ["ru", "en"],
+        "publisher": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization",
+        "name": "Mute Ecosystem",
+        "alternateName": "MUTE::SEC",
+        "url": "https://a11mut3d.github.io/MuteEcosystem/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://a11mut3d.github.io/MuteEcosystem/assets/logo.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://a11mut3d.github.io/MuteEcosystem/assets/og.jpg",
+          "width": 1200,
+          "height": 630
+        },
+        "description": "Независимая R&D-лаборатория offensive security: открытые инструменты, пентест и автоматизация.",
+        "founder": {
+          "@type": "Person",
+          "name": "a11mut3d",
+          "url": "https://github.com/a11mut3d"
+        },
+        "sameAs": [
+          "https://github.com/a11mut3d",
+          "https://t.me/pentestonelove",
+          "https://www.tiktok.com/@kunideveloper"
+        ],
+        "knowsAbout": [
+          "Penetration Testing",
+          "Web Application Security",
+          "Telegram Bot Security",
+          "Browser Extension Security",
+          "LLM Security",
+          "Prompt Injection",
+          "Python Automation",
+          "Open Source"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Пентест на заказ",
+              "serviceType": "Penetration Testing",
+              "description": "Ручной и автоматизированный поиск уязвимостей с детальным отчётом и понятными рекомендациями: веб-приложения и API, сетевая инфраструктура, мобильные приложения, социальная инженерия."
             }
-            .nav-links.active { right: 0; }
-            .mobile-menu-btn { display: block; }
-            .mobile-menu-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.7);
-                backdrop-filter: blur(4px);
-                z-index: 1050;
-                transition: 0.3s;
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Автоматизация на Python",
+              "serviceType": "Python Automation",
+              "description": "Скрипты, боты и пайплайны, которые забирают рутину на себя и экономят часы ручной работы: сбор и обработка данных, Telegram-боты, API-интеграции, отчёты и аналитика."
             }
-            .mobile-menu-overlay.active { display: block; }
-            .features-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2.3rem; }
-            .grid-3 {
-                grid-template-columns: 1fr;
-                max-width: 400px;
-                margin-left: auto;
-                margin-right: auto;
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Партнёрская программа 15%",
+              "serviceType": "Referral Program",
+              "description": "Приводите клиентов и получайте 15% с каждого оплаченного заказа. Условия обсуждаем лично."
             }
-            section { margin-bottom: 60px; }
-            .social-block { margin-bottom: 60px; }
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://a11mut3d.github.io/MuteEcosystem/#webpage",
+        "url": "https://a11mut3d.github.io/MuteEcosystem/",
+        "name": "Mute Ecosystem — пентест, кибербезопасность и open-source инструменты",
+        "description": "Mute Ecosystem: open-source инструменты для пентеста и кибербезопасности — FullMute, Telegrambot-MITM, malexgen, ManaTee. Пентест и автоматизация на Python.",
+        "isPartOf": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#website" },
+        "about": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" },
+        "inLanguage": "ru",
+        "dateModified": "2026-12-24",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://a11mut3d.github.io/MuteEcosystem/assets/og.jpg",
+          "width": 1200,
+          "height": 630
         }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://a11mut3d.github.io/MuteEcosystem/#projects",
+        "name": "Open-source проекты Mute Ecosystem",
+        "numberOfItems": 4,
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "FullMute",
+              "description": "Сканер нового поколения для комплексного аудита веб-безопасности: определение технологий, поиск CVE и эксплойтов, чувствительные файлы, дефолтные пароли и порты — в CLI и веб-дашборде.",
+              "codeRepository": "https://github.com/a11mut3d/FullMute",
+              "programmingLanguage": ["Python", "JavaScript"],
+              "applicationCategory": "SecurityApplication",
+              "license": "https://spdx.org/licenses/AGPL-3.0-only.html",
+              "author": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Telegrambot-MITM",
+              "description": "MITM-прокси между Telegram-ботом и API: перехватывает сообщения, подменяет крипто-кошельки и чеки, собирает живую статистику и управляется через собственного Telegram-бота.",
+              "codeRepository": "https://github.com/a11mut3d/Telegrambot-MITM",
+              "programmingLanguage": "Python",
+              "applicationCategory": "SecurityApplication",
+              "author": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "malexgen",
+              "description": "Генератор учебных браузерных расширений, который наглядно показывает, как «безобидный» плагин крадёт cookies, логирует ввод и угоняет сессии. 10 легенд, 8 payload’ов и C2-бот в Telegram.",
+              "codeRepository": "https://github.com/a11mut3d/malexgen",
+              "programmingLanguage": "JavaScript",
+              "applicationCategory": "SecurityApplication",
+              "license": "https://spdx.org/licenses/MIT.html",
+              "author": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "ManaTee",
+              "description": "Экспериментальный MITM-прокси для AI-агентов: внедряет prompt injection в системный промпт, подменяет ответы модели и доказывает, почему дешёвым API-ключам нельзя доверять.",
+              "codeRepository": "https://github.com/a11mut3d/ManaTee",
+              "programmingLanguage": "Python",
+              "applicationCategory": "SecurityApplication",
+              "author": { "@id": "https://a11mut3d.github.io/MuteEcosystem/#organization" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-        @media (max-width: 550px) {
-            .container { padding: 0 18px; }
-            .hero { padding-top: 130px; }
-            .section-title h2 { font-size: 1.7rem; }
-            .feature-icon-box { width: 44px; height: 44px; font-size: 1.4rem; }
-        }
-
-        ul { list-style: none; margin: 1.2rem 0; }
-        li {
-            margin-bottom: 0.6rem;
-            padding-left: 1.5rem;
-            position: relative;
-            color: var(--text-dim);
-        }
-        li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: var(--accent-1);
-            transition: 0.2s;
-        }
-        .contact-link {
-            display: inline-block;
-            margin-top: 0.8rem;
-            padding: 8px 20px;
-            border: 1px solid var(--accent-1);
-            border-radius: 60px;
-            color: var(--accent-1);
-            text-decoration: none;
-            align-self: center;
-            transition: var(--transition);
-        }
-        .contact-link:hover {
-            background: var(--accent-1);
-            color: #0b0e17;
-            box-shadow: var(--glow-sm);
-        }
-    </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-<div class="animated-bg"></div>
-<div class="glow-orb" style="top: 10%; left: -5%;"></div>
-<div class="glow-orb" style="bottom: 10%; right: -5%; width: 500px; height: 500px; animation-duration: 25s;"></div>
 
-<header id="header">
-    <div class="container">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <i class="fas fa-shield-virus"></i>
-                <span>Mute::SEC</span>
+  <!-- ============ SVG SPRITE ============ -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <rect x="1" y="1" width="22" height="22" rx="7" fill="#c8ff3d" stroke="none"/>
+      <path d="M6.5 16.5v-9L12 12.3l5.5-4.8v9" fill="none" stroke="#05060a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="M21.94 4.34 2.9 11.68c-1.3.52-1.29 1.25-.24 1.57l4.86 1.52 11.25-7.1c.53-.32.99-.15.6.2L9.37 15.3l-.42 4.92c.62 0 .9-.28 1.24-.61l2.97-2.88 5.05 3.73c.93.51 1.6.25 1.83-.86l3.35-15.74c.34-1.36-.52-1.98-1.45-1.52z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 .5C5.65.5.5 5.66.5 12.02c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.18-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.66 18.35.5 12 .5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.71.02 1.47-.04 2.95-.04 4.42-.99-.31-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.03 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+      <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H16"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/>
+      <path d="m9 12 2.2 2.2L15.5 10"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24">
+      <path d="m5 8 4 4-4 4"/><path d="M12 16h7"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="M13.5 5l-3 14"/>
+    </symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24">
+      <path d="M9 3h6"/><path d="M10 3v6.2L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 9.2V3"/><path d="M7.5 15h9"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+    </symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24">
+      <path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#projects">К проектам</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ============ BACKDROP ============ -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Mute Ecosystem — на главную">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="brand-name">MUTE<em>::</em><span class="brand-suffix">SEC</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#projects" data-i18n="nav_projects">Проекты</a>
+        <a href="#why" data-i18n="nav_why">Подход</a>
+        <a href="#services" data-i18n="nav_services">Услуги</a>
+        <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Язык / Language">
+          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary nav-cta" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+          <span data-i18n="nav_cta">Написать</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#projects" style="--i:0"><span class="mono">01</span><span data-i18n="nav_projects">Проекты</span></a>
+      <a href="#why" style="--i:1"><span class="mono">02</span><span data-i18n="nav_why">Подход</span></a>
+      <a href="#services" style="--i:2"><span class="mono">03</span><span data-i18n="nav_services">Услуги</span></a>
+      <a href="#contact" style="--i:3"><span class="mono">04</span><span data-i18n="nav_contact">Контакты</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <div class="mobile-menu-socials">
+        <a href="https://t.me/pentestonelove" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>@pentestonelove</a>
+        <a href="https://www.tiktok.com/@kunideveloper" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg>@kunideveloper</a>
+        <a href="https://github.com/a11mut3d" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+        <span data-i18n="nav_cta">Написать</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-spot" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">MUTE ECOSYSTEM // OFFENSIVE SECURITY LAB</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line"><span style="--i:0" data-i18n="hero_l1">ЛОМАЕМ</span></span>
+            <span class="line"><span class="grad-text" style="--i:1" data-i18n="hero_l2">СИСТЕМЫ.</span></span>
+            <span class="line"><span style="--i:2" data-i18n="hero_l3">ЗАЩИЩАЕМ</span></span>
+            <span class="line"><span class="grad-text" style="--i:3" data-i18n="hero_l4">БИЗНЕС.</span></span>
+          </h1>
+
+          <p class="hero-lead reveal" style="--delay:.08s" data-i18n="hero_lead">Экосистема открытых инструментов для пентеста, реверса и автоматизации. Исследуем веб, Telegram-ботов, браузерные расширения и LLM-агентов — и показываем, где у них болит.</p>
+
+          <div class="hero-actions reveal" style="--delay:.14s">
+            <a class="btn btn-primary btn-lg magnetic" href="#projects">
+              <span data-i18n="hero_cta1">Смотреть проекты</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <div class="nav-links">
-                <a href="#ecosystem" data-lang-key="nav_ecosystem">Экосистема</a>
-                <a href="#services" data-lang-key="nav_services">Услуги</a>
-                <a href="#contact" data-lang-key="nav_contacts">Контакты</a>
-                <button class="lang-toggle" id="langSwitch">EN / RU</button>
-            </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
-            <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
-        </div>
-    </div>
-</header>
+            <a class="btn btn-ghost btn-lg" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>
+              <span data-i18n="hero_cta2">Обсудить задачу</span>
+            </a>
+          </div>
 
-<main>
-    <section class="hero">
-        <div class="container">
-            <h1 class="fade-in" data-lang-key="hero_title">Mute Ecosystem</h1>
-            <p class="fade-in" data-lang-key="hero_desc">Полноценная экосистема для кибербезопасности, автоматизации и анализа уязвимостей. Инструменты для сканирования, мониторинга и защиты ваших систем.</p>
-            <a href="#ecosystem" class="cta-button fade-in" data-lang-key="hero_cta">Исследовать экосистему</a>
+          <div class="hero-stats reveal" style="--delay:.2s">
+            <div class="stat">
+              <div class="stat-num" data-count="4" data-pad="2">04</div>
+              <div class="stat-label" data-i18n="stat_projects">open-source проекта</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" data-count="38" data-suffix="+">38+</div>
+              <div class="stat-label" data-i18n="stat_stars">звёзд на GitHub</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" data-count="15" data-suffix="%">15%</div>
+              <div class="stat-label" data-i18n="stat_partner">партнёрам с заказа</div>
+            </div>
+          </div>
         </div>
+
+        <div class="hero-visual reveal" id="heroVisual" style="--delay:.16s">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="orbit" aria-hidden="true"></div>
+
+          <div class="terminal" id="terminal">
+            <div class="terminal-bar">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="terminal-title">mute@ecosystem — zsh</div>
+              <div class="terminal-badge">LIVE</div>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">mute status</span></div>
+              <div class="t-line"><span class="t-ok">●</span> FullMute Scanner       <span class="t-dim">online</span></div>
+              <div class="t-line"><span class="t-ok">●</span> Telegrambot-MITM       <span class="t-dim">online</span></div>
+              <div class="t-line"><span class="t-ok">●</span> malexgen              <span class="t-dim">online</span></div>
+              <div class="t-line"><span class="t-ok">●</span> ManaTee               <span class="t-dim">online</span></div>
+              <div class="t-line">&nbsp;</div>
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">fullmute scan-one demo.acme</span></div>
+              <div class="t-line"><span class="t-arrow">→</span> stack      <span class="t-dim">nginx</span> · <span class="t-dim">WordPress 6.4</span> · <span class="t-dim">PHP 8.2</span></div>
+              <div class="t-line"><span class="t-arrow">→</span> findings  7 issues · <span class="t-warn">2 critical</span></div>
+              <div class="t-line"><span class="t-ok">✓</span> report     <span class="t-dim">/reports/demo.acme.json</span></div>
+              <div class="t-line">&nbsp;</div>
+              <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">echo "hack responsibly"</span></div>
+              <div class="t-line"><span class="t-str">hack responsibly</span></div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-1" aria-hidden="true">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <div>
+              <strong>ETHICAL</strong>
+              <span>authorized testing only</span>
+            </div>
+          </div>
+          <div class="float-chip chip-2" aria-hidden="true">
+            <span class="chip-star">★</span>
+            <div>
+              <strong>38 stars</strong>
+              <span>on GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-foot container">
+        <a href="#projects" class="scroll-cue">
+          <span class="mouse" aria-hidden="true"></span>
+          <span data-i18n="hero_scroll">Листай вниз</span>
+        </a>
+        <div class="hero-meta mono">EST. 2026 · REMOTE / WORLDWIDE</div>
+      </div>
     </section>
 
-    <section id="ecosystem" class="ecosystem">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2><i class="fas fa-cubes"></i> КОМПОНЕНТЫ ЭКОСИСТЕМЫ</h2>
-            </div>
-            <p class="section-subtitle fade-in" data-lang-key="eco_subtitle">Инструменты для разведки, сканирования и анализа трафика</p>
-
-            <div class="grid-3">
-                <div class="ecosystem-card fade-in">
-                    <div class="card-icon"><i class="fas fa-search"></i></div>
-                    <h3>FullMute Scanner<span class="badge-github">GitHub</span></h3>
-                    <p data-lang-key="fullmute_desc">Мощный сканер для веб-сайтов, IoT устройств, поиска CVE и чувствительных файлов.</p>
-                    <a href="https://github.com/a11mut3d/FullMute" target="_blank" class="card-link">GitHub <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="ecosystem-card fade-in">
-                    <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
-                    <h3>Telegrambot MITM Proxy<span class="badge-github">GitHub</span></h3>
-                    <p data-lang-key="mitm_desc">Прокси-сервер для анализа трафика Telegram ботов и выявления уязвимостей.</p>
-                    <a href="https://github.com/a11mut3d/Telegrambot-MITM" target="_blank" class="card-link">GitHub <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="ecosystem-card fade-in">
-                    <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
-                    <h3>CGE<span class="badge-github">GitHub</span></h3>
-                    <p data-lang-key="cge_desc">Пассивная разведка, графы поддоменов и связей между хостами через веб-краулинг.</p>
-                    <a href="https://github.com/a11mut3d/CGE" target="_blank" class="card-link">GitHub <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>WEB SECURITY</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>CVE INTELLIGENCE</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>MITM PROXY</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>LLM SECURITY</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>BROWSER EXTENSIONS</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>PYTHON AUTOMATION</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>RED TEAM</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>PENTEST</span>
         </div>
-    </section>
-
-    <section id="services" class="services">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2><i class="fas fa-bolt"></i> ПРОФЕССИОНАЛЬНЫЕ УСЛУГИ</h2>
-            </div>
-            <p class="section-subtitle fade-in" data-lang-key="services_sub">Пентест, автоматизация, партнёрство — всё для этичного взлома и защиты</p>
-            <div class="grid-3">
-                <div class="service-card fade-in">
-                    <div class="service-icon"><i class="fas fa-user-secret"></i></div>
-                    <h3 data-lang-key="pentest_title">Пентест на заказ</h3>
-                    <p data-lang-key="pentest_desc">Профессиональное тестирование на проникновение с детальным отчётом.</p>
-                    <ul>
-                        <li data-lang-key="pentest_li1">Веб-приложения, API</li>
-                        <li data-lang-key="pentest_li2">Сетевая инфраструктура</li>
-                        <li data-lang-key="pentest_li3">Мобильные приложения</li>
-                        <li data-lang-key="pentest_li4">Социальная инженерия</li>
-                    </ul>
-                    <a href="http://t.me/KuniDeveloper" target="_blank" class="service-button" data-lang-key="pentest_btn">Заказать пентест</a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon"><i class="fab fa-python"></i></div>
-                    <h3 data-lang-key="auto_title">Автоматизация на Python</h3>
-                    <p data-lang-key="auto_desc">Скрипты для бизнес-задач, парсинг, боты, интеграции.</p>
-                    <ul>
-                        <li data-lang-key="auto_li1">Сбор и обработка данных</li>
-                        <li data-lang-key="auto_li2">Telegram боты любой сложности</li>
-                        <li data-lang-key="auto_li3">API-интеграции</li>
-                        <li data-lang-key="auto_li4">Репорты и аналитика</li>
-                    </ul>
-                    <a href="http://t.me/KuniDeveloper" target="_blank" class="service-button" data-lang-key="auto_btn">Заказать автоматизацию</a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon"><i class="fas fa-handshake"></i></div>
-                    <h3 data-lang-key="partner_title">Партнёрская программа</h3>
-                    <p data-lang-key="partner_desc">Приводите клиентов и зарабатывайте 15% с каждого заказа.</p>
-                    <div class="commission-info">
-                        <h4 data-lang-key="partner_percent">Ваше вознаграждение:</h4>
-                        <div class="commission-amount">15%</div>
-                        <p data-lang-key="partner_desc2">от каждого оплаченного заказа</p>
-                    </div>
-                    <a href="http://t.me/KuniDeveloper" target="_blank" class="service-button" data-lang-key="partner_btn">Стать партнёром</a>
-                </div>
-            </div>
+        <div class="marquee-group">
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>WEB SECURITY</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>CVE INTELLIGENCE</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>MITM PROXY</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>LLM SECURITY</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>BROWSER EXTENSIONS</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>PYTHON AUTOMATION</span>
+          <span class="m-item"><svg class="icon"><use href="#i-spark"/></svg>RED TEAM</span>
+          <span class="m-item is-outline"><svg class="icon"><use href="#i-spark"/></svg>PENTEST</span>
         </div>
-    </section>
-
-    <div class="social-block">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2><i class="fab fa-telegram"></i> SOCIAL & CONTENT</h2>
-            </div>
-            <div class="grid-3">
-                <div class="ecosystem-card fade-in">
-                    <div class="card-icon"><i class="fab fa-telegram"></i></div>
-                    <h3>Telegram Блог<span class="badge-github">Контент</span></h3>
-                    <p data-lang-key="tgblog_desc">Статьи, разборы уязвимостей, новости кибербезопасности.</p>
-                    <a href="https://t.me/rootlocalhostvibe" target="_blank" class="card-link">Перейти <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="ecosystem-card fade-in">
-                    <div class="card-icon"><i class="fab fa-tiktok"></i></div>
-                    <h3>TikTok Аккаунт<span class="badge-github">Видео</span></h3>
-                    <p data-lang-key="tiktok_desc">Обучающие ролики по кибербезопасности и пентесту.</p>
-                    <a href="https://www.tiktok.com/@kunideveloper" target="_blank" class="card-link">Перейти <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2><i class="fas fa-envelope"></i> КОНТАКТЫ ДЛЯ СВЯЗИ</h2>
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-kicker">
+            <span class="idx">01</span>
+            <span class="rule" aria-hidden="true"></span>
+            <span data-i18n="sec1_kicker">ЭКОСИСТЕМА</span>
+          </div>
+          <div class="section-head-row">
+            <h2>
+              <span data-i18n="sec1_title_a">Открытые инструменты,</span>
+              <span class="grad-text" data-i18n="sec1_title_b">которые ломают.</span>
+            </h2>
+            <p class="section-sub" data-i18n="sec1_sub">Четыре проекта — четыре вектора атаки: веб, мессенджеры, браузер и ИИ. Исходники открыты, документация внутри.</p>
+          </div>
+        </header>
+
+        <div class="projects-grid">
+
+          <!-- 01 · FullMute -->
+          <article class="project-card p-wide spotlight reveal" style="--accent:#4de8d0">
+            <div class="project-media">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-label">localhost:8080 — FullMute Dashboard</span>
+              </div>
+              <div class="media-frame">
+                <img src="assets/fullmute.webp" alt="FullMute Scanner — веб-дашборд со статистикой сканирования и CVE" width="1400" height="875" loading="lazy" decoding="async">
+              </div>
+              <span class="project-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>21</span>
             </div>
-            <div class="grid-3">
-                <div class="contact-card fade-in">
-                    <div class="contact-icon"><i class="fab fa-telegram"></i></div>
-                    <h3 data-lang-key="contact_tg_order">Telegram (заказы)</h3>
-                    <a href="http://t.me/KuniDeveloper" target="_blank" class="contact-link">@KuniDeveloper</a>
-                </div>
-                <div class="contact-card fade-in">
-                    <div class="contact-icon"><i class="fab fa-github"></i></div>
-                    <h3>GitHub</h3>
-                    <a href="https://github.com/a11mut3d/" target="_blank" class="contact-link">a11mut3d</a>
-                </div>
-                <div class="contact-card fade-in">
-                    <div class="contact-icon"><i class="fab fa-telegram"></i></div>
-                    <h3 data-lang-key="contact_tg_blog">Telegram блог</h3>
-                    <a href="https://t.me/rootlocalhostvibe" target="_blank" class="contact-link">@rootlocalhostvibe</a>
-                </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p1_cat">WEB SECURITY SCANNER</span>
+                <span class="project-license">AGPL-3.0</span>
+              </div>
+              <h3 class="project-title">FullMute</h3>
+              <p class="project-desc" data-i18n="p1_desc">Сканер нового поколения для комплексного аудита веб-безопасности: определение технологий, поиск CVE и эксплойтов, чувствительные файлы, дефолтные пароли и порты — в CLI и веб-дашборде.</p>
+              <ul class="chips" aria-label="Ключевые возможности">
+                <li class="chip" data-i18n="p1_c1">Поиск CVE</li>
+                <li class="chip" data-i18n="p1_c2">Nuclei</li>
+                <li class="chip" data-i18n="p1_c3">CLI + Web UI</li>
+              </ul>
+              <div class="project-foot">
+                <span class="repo"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d/FullMute</span>
+                <a class="project-link" href="https://github.com/a11mut3d/FullMute" target="_blank" rel="noopener">
+                  <span data-i18n="project_open">Открыть на GitHub</span>
+                  <span class="link-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+              </div>
             </div>
+          </article>
+
+          <!-- 02 · Telegrambot-MITM -->
+          <article class="project-card p-narrow project-card--tall project-card--left spotlight reveal" style="--accent:#9b8cff">
+            <div class="project-media">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-label">Telegram · MITM Control Panel</span>
+              </div>
+              <div class="media-frame">
+                <img src="assets/mitm.webp" alt="Telegrambot-MITM — панель управления и уведомления о перехвате в Telegram" width="1400" height="789" loading="lazy" decoding="async">
+              </div>
+              <span class="project-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>7</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p2_cat">TELEGRAM MITM PROXY</span>
+                <span class="project-license">Python</span>
+              </div>
+              <h3 class="project-title">Telegrambot-MITM</h3>
+              <p class="project-desc" data-i18n="p2_desc">MITM-прокси между Telegram-ботом и API: перехватывает сообщения, подменяет крипто-кошельки и чеки, собирает живую статистику и управляется через собственного Telegram-бота.</p>
+              <ul class="chips" aria-label="Ключевые возможности">
+                <li class="chip" data-i18n="p2_c1">7 крипто-сетей</li>
+                <li class="chip" data-i18n="p2_c2">Перехват чеков</li>
+                <li class="chip" data-i18n="p2_c3">Live-статистика</li>
+              </ul>
+              <div class="project-foot">
+                <span class="repo"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d/Telegrambot-MITM</span>
+                <a class="project-link" href="https://github.com/a11mut3d/Telegrambot-MITM" target="_blank" rel="noopener">
+                  <span data-i18n="project_open">Открыть на GitHub</span>
+                  <span class="link-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · malexgen -->
+          <article class="project-card p-narrow project-card--tall spotlight reveal" style="--accent:#ff6f5b">
+            <div class="project-media">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-label">Telegram · malexgen C2</span>
+              </div>
+              <div class="media-frame">
+                <img src="assets/malexgen.webp" alt="malexgen — Telegram-бот с отчётом о перехваченных cookies" width="1000" height="768" loading="lazy" decoding="async">
+              </div>
+              <span class="project-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>6</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p3_cat">BROWSER SECURITY</span>
+                <span class="project-license">MIT</span>
+              </div>
+              <h3 class="project-title">malexgen</h3>
+              <p class="project-desc" data-i18n="p3_desc">Генератор учебных расширений, который наглядно показывает, как «безобидный» плагин крадёт cookies, логирует ввод и угоняет сессии. 10 легенд, 8 payload’ов и C2-бот в Telegram.</p>
+              <ul class="chips" aria-label="Ключевые возможности">
+                <li class="chip" data-i18n="p3_c1">10 легенд</li>
+                <li class="chip" data-i18n="p3_c2">8 payload’ов</li>
+                <li class="chip" data-i18n="p3_c3">Telegram C2</li>
+              </ul>
+              <div class="project-foot">
+                <span class="repo"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d/malexgen</span>
+                <a class="project-link" href="https://github.com/a11mut3d/malexgen" target="_blank" rel="noopener">
+                  <span data-i18n="project_open">Открыть на GitHub</span>
+                  <span class="link-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · ManaTee -->
+          <article class="project-card p-wide spotlight reveal" style="--accent:#c8ff3d">
+            <div class="project-media">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-label">localhost:8000/admin/ui — ManaTee Admin</span>
+              </div>
+              <div class="media-frame">
+                <img src="assets/manatee.webp" alt="ManaTee — админ-панель LLM-прокси со статистикой инъекций" width="1400" height="704" loading="lazy" decoding="async">
+              </div>
+              <span class="project-badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>4</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-cat" data-i18n="p4_cat">LLM SECURITY</span>
+                <span class="project-license">FastAPI</span>
+              </div>
+              <h3 class="project-title">ManaTee</h3>
+              <p class="project-desc" data-i18n="p4_desc">Экспериментальный MITM-прокси для AI-агентов: внедряет prompt injection в системный промпт, подменяет ответы модели и доказывает, почему дешёвым API-ключам нельзя доверять.</p>
+              <ul class="chips" aria-label="Ключевые возможности">
+                <li class="chip" data-i18n="p4_c1">Prompt injection</li>
+                <li class="chip" data-i18n="p4_c2">OpenAI-compatible</li>
+                <li class="chip" data-i18n="p4_c3">Admin UI</li>
+              </ul>
+              <div class="project-foot">
+                <span class="repo"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d/ManaTee</span>
+                <a class="project-link" href="https://github.com/a11mut3d/ManaTee" target="_blank" rel="noopener">
+                  <span data-i18n="project_open">Открыть на GitHub</span>
+                  <span class="link-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
+      </div>
     </section>
 
-    <section class="features">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2><i class="fas fa-star"></i> КЛЮЧЕВЫЕ ВОЗМОЖНОСТИ</h2>
+    <!-- ============ WHY / APPROACH ============ -->
+    <section class="section why" id="why">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-copy reveal">
+            <div class="section-kicker">
+              <span class="idx">02</span>
+              <span class="rule" aria-hidden="true"></span>
+              <span data-i18n="sec2_kicker">ПОДХОД</span>
             </div>
-            <div class="features-grid">
-                <div class="feature-item fade-in">
-                    <div class="feature-icon-box"><i class="fas fa-shield-alt"></i></div>
-                    <div class="feature-content">
-                        <h3 data-lang-key="feat1_title">Комплексная защита</h3>
-                        <p data-lang-key="feat1_desc">Интеграция всех компонентов для многоуровневой безопасности.</p>
-                    </div>
-                </div>
-                <div class="feature-item fade-in">
-                    <div class="feature-icon-box"><i class="fas fa-robot"></i></div>
-                    <div class="feature-content">
-                        <h3 data-lang-key="feat2_title">Автоматизация процессов</h3>
-                        <p data-lang-key="feat2_desc">Python-скрипты, экономящие время и ресурсы.</p>
-                    </div>
-                </div>
-                <div class="feature-item fade-in">
-                    <div class="feature-icon-box"><i class="fas fa-database"></i></div>
-                    <div class="feature-content">
-                        <h3 data-lang-key="feat3_title">Актуальные данные</h3>
-                        <p data-lang-key="feat3_desc">Постоянное обновление сигнатур и базы CVE.</p>
-                    </div>
-                </div>
-                <div class="feature-item fade-in">
-                    <div class="feature-icon-box"><i class="fas fa-handshake"></i></div>
-                    <div class="feature-content">
-                        <h3 data-lang-key="feat4_title">Выгодное партнёрство</h3>
-                        <p data-lang-key="feat4_desc">15% с каждого приведённого клиента.</p>
-                    </div>
-                </div>
+            <div class="section-head" style="margin-bottom:20px">
+              <h2>
+                <span data-i18n="sec2_title_a">Не просто инструменты.</span><br>
+                <span class="grad-text" data-i18n="sec2_title_b">Методология.</span>
+              </h2>
             </div>
-        </div>
-    </section>
-</main>
+            <p class="section-sub" data-i18n="sec2_sub">Каждый проект начинается с исследования и заканчивается понятным результатом: воспроизведённой атакой, отчётом и рекомендациями по защите.</p>
+            <a class="why-link" href="https://github.com/a11mut3d" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              <span data-i18n="why_more">Все репозитории</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
 
-<footer>
+          <div class="principles">
+            <article class="principle spotlight reveal" style="--accent:#c8ff3d">
+              <div class="principle-top">
+                <span class="p-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span>
+                <span class="p-num">01 / 04</span>
+              </div>
+              <h3 data-i18n="w1_title">Research-first</h3>
+              <p data-i18n="w1_desc">Сначала разбираемся, как система устроена на самом деле, и только потом пишем эксплойт или защиту.</p>
+            </article>
+
+            <article class="principle spotlight reveal" style="--accent:#4de8d0">
+              <div class="principle-top">
+                <span class="p-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+                <span class="p-num">02 / 04</span>
+              </div>
+              <h3 data-i18n="w2_title">Open Source</h3>
+              <p data-i18n="w2_desc">Код открыт: читай, форкай, присылай pull request. Прозрачность — фундамент доверия к security-инструментам.</p>
+            </article>
+
+            <article class="principle spotlight reveal" style="--accent:#9b8cff">
+              <div class="principle-top">
+                <span class="p-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+                <span class="p-num">03 / 04</span>
+              </div>
+              <h3 data-i18n="w3_title">Полный цикл</h3>
+              <p data-i18n="w3_desc">От разведки и эксплуатации до отчёта с приоритезацией рисков и конкретных шагов по исправлению.</p>
+            </article>
+
+            <article class="principle spotlight reveal" style="--accent:#ff6f5b">
+              <div class="principle-top">
+                <span class="p-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <span class="p-num">04 / 04</span>
+              </div>
+              <h3 data-i18n="w4_title">Этика по умолчанию</h3>
+              <p data-i18n="w4_desc">Только авторизованное тестирование и образовательные цели. Никакого вреда третьим лицам.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-kicker">
+            <span class="idx">03</span>
+            <span class="rule" aria-hidden="true"></span>
+            <span data-i18n="sec3_kicker">УСЛУГИ</span>
+          </div>
+          <div class="section-head-row">
+            <h2>
+              <span data-i18n="sec3_title_a">От идеи</span>
+              <span class="grad-text" data-i18n="sec3_title_b">до отчёта.</span>
+            </h2>
+            <p class="section-sub" data-i18n="sec3_sub">Беру задачи, где нужен ручной подход и инженерная точность: пентест, автоматизация и партнёрство.</p>
+          </div>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card spotlight reveal" style="--accent:#4de8d0">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3 data-i18n="s1_title">Пентест на заказ</h3>
+            <p class="service-desc" data-i18n="s1_desc">Ручной и автоматизированный поиск уязвимостей с детальным отчётом и понятными рекомендациями.</p>
+            <ul class="service-list">
+              <li data-i18n="s1_l1">Веб-приложения и API</li>
+              <li data-i18n="s1_l2">Сетевая инфраструктура</li>
+              <li data-i18n="s1_l3">Мобильные приложения</li>
+              <li data-i18n="s1_l4">Социальная инженерия</li>
+            </ul>
+            <a class="btn service-btn" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+              <span data-i18n="s1_btn">Заказать пентест</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+
+          <article class="service-card spotlight reveal" style="--accent:#9b8cff">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+            <h3 data-i18n="s2_title">Автоматизация на Python</h3>
+            <p class="service-desc" data-i18n="s2_desc">Скрипты, боты и пайплайны, которые забирают рутину на себя и экономят часы ручной работы.</p>
+            <ul class="service-list">
+              <li data-i18n="s2_l1">Сбор и обработка данных</li>
+              <li data-i18n="s2_l2">Telegram-боты любой сложности</li>
+              <li data-i18n="s2_l3">API-интеграции</li>
+              <li data-i18n="s2_l4">Отчёты и аналитика</li>
+            </ul>
+            <a class="btn service-btn" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+              <span data-i18n="s2_btn">Заказать автоматизацию</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+
+          <article class="service-card service-card--feature reveal" style="--accent:#c8ff3d">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-percent"/></svg></span>
+            <div class="service-eyebrow mono" data-i18n="s3_eyebrow">ПАРТНЁРСКАЯ ПРОГРАММА</div>
+            <div class="partner-value">15<span>%</span></div>
+            <div class="partner-perk" data-i18n="s3_perk">от каждого оплаченного заказа</div>
+            <p class="service-desc" data-i18n="s3_desc">Приводите клиентов и получайте долю с каждого оплаченного заказа. Условия обсуждаем лично.</p>
+            <a class="btn service-btn service-btn--dark" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+              <span data-i18n="s3_btn">Стать партнёром</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT CTA ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-watermark" aria-hidden="true">MUTE</div>
+          <div class="cta-inner">
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="cta_status">ОТКРЫТ К НОВЫМ ЗАДАЧАМ</span>
+            </div>
+            <h2>
+              <span data-i18n="cta_title_a">Есть система, которую</span><br>
+              <span class="grad-text" data-i18n="cta_title_b">пора проверить?</span>
+            </h2>
+            <p class="cta-desc" data-i18n="cta_desc">Напишите в Telegram — обсудим задачу, сроки и формат работы. Отвечаю лично.</p>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg magnetic" href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>
+                <span data-i18n="cta_btn">Написать в Telegram</span>
+              </a>
+              <button class="btn btn-ghost btn-lg copy-btn" id="copyHandle" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span id="copyLabel" data-i18n="cta_copy">Скопировать</span>
+              </button>
+            </div>
+            <div class="cta-note" data-i18n="cta_note">Отвечаю лично · @pentestonelove</div>
+            <div class="cta-links">
+              <a href="https://www.tiktok.com/@kunideveloper" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg>
+                <span data-i18n="cta_tiktok">Разборы в TikTok</span>
+              </a>
+              <a href="https://github.com/a11mut3d" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                <span data-i18n="cta_github">Репозитории на GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
     <div class="container">
-        <div class="footer-content">
-            <div><div style="display:flex; gap:10px; margin-bottom:1rem;"><i class="fas fa-shield-virus" style="color:var(--accent-1);"></i><strong style="font-family:monospace;">Mute Ecosystem</strong></div><p data-lang-key="footer_desc">Современная экосистема для пентеста и автоматизации.</p><div class="social-links"><a href="https://github.com/a11mut3d/"><i class="fab fa-github"></i></a><a href="http://t.me/KuniDeveloper"><i class="fab fa-telegram"></i></a><a href="https://t.me/rootlocalhostvibe"><i class="fab fa-telegram"></i></a><a href="https://www.tiktok.com/@kunideveloper"><i class="fab fa-tiktok"></i></a></div></div>
-            <div><h4 data-lang-key="footer_tools">Инструменты</h4><ul><li><a href="https://github.com/a11mut3d/FullMute" style="color:var(--text-dim);">FullMute Scanner</a></li><li><a href="https://github.com/a11mut3d/Telegrambot-MITM" style="color:var(--text-dim);">MITM прокси</a></li><li><a href="https://github.com/a11mut3d/CGE" style="color:var(--text-dim);">CGE</a></li></ul></div>
-            <div><h4 data-lang-key="footer_services">Услуги</h4><ul><li><a href="#services" data-lang-key="footer_pentest" style="color:var(--text-dim);">Пентест</a></li><li><a href="#services" data-lang-key="footer_auto" style="color:var(--text-dim);">Автоматизация</a></li><li><a href="#services" data-lang-key="footer_partner" style="color:var(--text-dim);">Партнёрство</a></li></ul></div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Mute Ecosystem — наверх">
+            <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg>
+            <span class="brand-name">MUTE<em>::</em><span class="brand-suffix">SEC</span></span>
+          </a>
+          <p data-i18n="footer_desc">Независимая R&amp;D-лаборатория offensive security: открытые инструменты, пентест и автоматизация.</p>
+          <span class="footer-badge"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="footer_badge">Открыты к коллаборациям</span></span>
         </div>
-        <div class="copyright"><p>© 2026 Mute Ecosystem | next-gen security</p></div>
+
+        <nav class="footer-col" aria-label="Навигация в футере">
+          <h4 data-i18n="footer_nav">Навигация</h4>
+          <ul>
+            <li><a href="#projects" data-i18n="nav_projects">Проекты</a></li>
+            <li><a href="#why" data-i18n="nav_why">Подход</a></li>
+            <li><a href="#services" data-i18n="nav_services">Услуги</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Проекты">
+          <h4 data-i18n="footer_projects">Проекты</h4>
+          <ul>
+            <li><a href="https://github.com/a11mut3d/FullMute" target="_blank" rel="noopener">FullMute</a></li>
+            <li><a href="https://github.com/a11mut3d/Telegrambot-MITM" target="_blank" rel="noopener">Telegrambot-MITM</a></li>
+            <li><a href="https://github.com/a11mut3d/malexgen" target="_blank" rel="noopener">malexgen</a></li>
+            <li><a href="https://github.com/a11mut3d/ManaTee" target="_blank" rel="noopener">ManaTee</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_socials">Соцсети</h4>
+          <ul>
+            <li>
+              <a href="https://t.me/pentestonelove" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>@pentestonelove
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@kunideveloper" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg>@kunideveloper
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/a11mut3d" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>a11mut3d
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footer_rights">© 2026 Mute Ecosystem. Все права защищены.</div>
+        <div class="legal" data-i18n="footer_legal">Все инструменты созданы в образовательных целях и для тестирования систем, которыми вы владеете или имеете письменное разрешение тестировать.</div>
+      </div>
     </div>
-</footer>
+  </footer>
 
-<script>
-    (function(){
-        const translations = {
-            ru: {
-                nav_ecosystem: "Экосистема", nav_services: "Услуги", nav_contacts: "Контакты",
-                hero_title: "Mute Ecosystem", hero_desc: "Полноценная экосистема для кибербезопасности, автоматизации и анализа уязвимостей. Инструменты для сканирования, мониторинга и защиты ваших систем.", hero_cta: "Исследовать экосистему",
-                eco_subtitle: "Инструменты для разведки, сканирования и анализа трафика",
-                fullmute_desc: "Мощный сканер для веб-сайтов, IoT устройств, поиска CVE и чувствительных файлов.", mitm_desc: "Прокси-сервер для анализа трафика Telegram ботов и выявления уязвимостей.", cge_desc: "Пассивная разведка, графы поддоменов и связей между хостами через веб-краулинг.",
-                tgblog_desc: "Статьи, разборы уязвимостей, новости кибербезопасности.", tiktok_desc: "Обучающие ролики по кибербезопасности и пентесту.",
-                services_sub: "Пентест, автоматизация, партнёрство — всё для этичного взлома и защиты",
-                pentest_title: "Пентест на заказ", pentest_desc: "Профессиональное тестирование на проникновение с детальным отчётом.", pentest_li1: "Веб-приложения, API", pentest_li2: "Сетевая инфраструктура", pentest_li3: "Мобильные приложения", pentest_li4: "Социальная инженерия", pentest_btn: "Заказать пентест",
-                auto_title: "Автоматизация на Python", auto_desc: "Скрипты для бизнес-задач, парсинг, боты, интеграции.", auto_li1: "Сбор и обработка данных", auto_li2: "Telegram боты любой сложности", auto_li3: "API-интеграции", auto_li4: "Репорты и аналитика", auto_btn: "Заказать автоматизацию",
-                partner_title: "Партнёрская программа", partner_desc: "Приводите клиентов и зарабатывайте 15% с каждого заказа.", partner_percent: "Ваше вознаграждение:", partner_desc2: "от каждого оплаченного заказа", partner_btn: "Стать партнёром",
-                contact_tg_order: "Telegram (заказы)", contact_tg_blog: "Telegram блог",
-                feat1_title: "Комплексная защита", feat1_desc: "Интеграция всех компонентов для многоуровневой безопасности.", feat2_title: "Автоматизация процессов", feat2_desc: "Python-скрипты, экономящие время и ресурсы.", feat3_title: "Актуальные данные", feat3_desc: "Постоянное обновление сигнатур и базы CVE.", feat4_title: "Выгодное партнёрство", feat4_desc: "15% с каждого приведённого клиента.",
-                footer_desc: "Современная экосистема для пентеста и автоматизации.", footer_tools: "Инструменты", footer_services: "Услуги", footer_pentest: "Пентест", footer_auto: "Автоматизация", footer_partner: "Партнёрство"
-            },
-            en: {
-                nav_ecosystem: "Ecosystem", nav_services: "Services", nav_contacts: "Contacts",
-                hero_title: "Mute Ecosystem", hero_desc: "A full-featured cybersecurity ecosystem for vulnerability analysis, scanning, and automation.", hero_cta: "Explore Ecosystem",
-                eco_subtitle: "Reconnaissance, scanning & traffic analysis tools",
-                fullmute_desc: "Powerful scanner for websites, IoT devices, CVE search and sensitive files.", mitm_desc: "Proxy server for analyzing Telegram bot traffic and uncovering vulnerabilities.", cge_desc: "Passive recon, subdomain graphs and host relationships via web crawling.",
-                tgblog_desc: "Articles, vulnerability breakdowns, cybersecurity news.", tiktok_desc: "Educational cybersecurity & pentest shorts.",
-                services_sub: "Pentesting, automation, partnership — ethical hacking & defense",
-                pentest_title: "Custom Pentesting", pentest_desc: "Professional penetration testing with detailed report.", pentest_li1: "Web apps, API", pentest_li2: "Network infrastructure", pentest_li3: "Mobile apps", pentest_li4: "Social engineering", pentest_btn: "Order Pentest",
-                auto_title: "Python Automation", auto_desc: "Scripts for business tasks, scraping, bots, integrations.", auto_li1: "Data collection & processing", auto_li2: "Custom Telegram bots", auto_li3: "API integrations", auto_li4: "Reports & analytics", auto_btn: "Order Automation",
-                partner_title: "Partnership Program", partner_desc: "Refer clients and earn 15% from each order.", partner_percent: "Your reward:", partner_desc2: "from every paid order", partner_btn: "Become a Partner",
-                contact_tg_order: "Telegram (orders)", contact_tg_blog: "Telegram blog",
-                feat1_title: "Comprehensive security", feat1_desc: "Multilayer defense via integrated tools.", feat2_title: "Process automation", feat2_desc: "Python scripts saving time and resources.", feat3_title: "Up-to-date data", feat3_desc: "Constant updates of signatures and CVE.", feat4_title: "Profit partnership", feat4_desc: "15% from each referred client.",
-                footer_desc: "Modern hacker ecosystem for pentesting and automation.", footer_tools: "Tools", footer_services: "Services", footer_pentest: "Pentest", footer_auto: "Automation", footer_partner: "Partnership"
-            }
-        };
-        let currentLang = 'ru';
-        function updateLanguage(lang) {
-            document.querySelectorAll('[data-lang-key]').forEach(el => {
-                const key = el.getAttribute('data-lang-key');
-                if(translations[lang][key]) el.innerText = translations[lang][key];
-            });
-            currentLang = lang;
-            localStorage.setItem('mute_lang', lang);
-        }
-        const toggleBtn = document.getElementById('langSwitch');
-        if(toggleBtn) {
-            toggleBtn.addEventListener('click', () => {
-                const newLang = currentLang === 'ru' ? 'en' : 'ru';
-                updateLanguage(newLang);
-                toggleBtn.innerText = newLang === 'ru' ? 'EN / RU' : 'RU / EN';
-            });
-        }
-        const savedLang = localStorage.getItem('mute_lang');
-        if(savedLang && (savedLang === 'en' || savedLang === 'ru')) {
-            updateLanguage(savedLang);
-            if(toggleBtn) toggleBtn.innerText = savedLang === 'ru' ? 'EN / RU' : 'RU / EN';
-        } else updateLanguage('ru');
-    })();
-
-    const menuBtn = document.getElementById('mobileMenuBtn');
-    const overlay = document.getElementById('mobileMenuOverlay');
-    const navLinks = document.querySelector('.nav-links');
-    if(menuBtn){
-        const closeMenu = () => {
-            navLinks.classList.remove('active');
-            overlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        };
-        menuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            navLinks.classList.toggle('active');
-            overlay.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
-        });
-        overlay.addEventListener('click', closeMenu);
-        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', closeMenu));
-    }
-
-    const faders = document.querySelectorAll('.fade-in');
-    const appearObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if(entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.1 });
-    faders.forEach(el => appearObserver.observe(el));
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if(href === '#') return;
-            const target = document.querySelector(href);
-            if(target){
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-</script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
